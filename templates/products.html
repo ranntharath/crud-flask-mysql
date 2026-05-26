@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body class="container">
+    <a href="/show">
+      <button class="btn btn-primary mt-3 float-end">Add New Product</button>
+    </a>
+    <table class="table mt-5">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pro in products %}
+        <tr>
+          <th>{{pro.id}}</th>
+          <th>{{pro.name}}</th>
+          <th>{{pro.price}}</th>
+          <th>{{pro.stock}}</th>
+          <th>
+            <a href="/show-edit/{{pro.id}}">
+              <button class="btn btn-info btn-sm">edit</button>
+            </a>
+            <a href="/delete/{{pro.id}}">
+              <button  onclick="return confirm('Are you sure?')" class="btn btn-danger btn-sm">delete</button>
+            </a>
+          </th>
+        </tr>
+        {% endfor %}
+       
+      </tbody>
+    </table>
+  </body>
+</html>
